@@ -7,7 +7,7 @@ const day = struct {
     part2: *const fn (std.mem.Allocator, []const u8) anyerror![]const u8,
 };
 
-pub const days = [_]day {
+pub const days = [_]day{
     toDay(@import("day01.zig")),
     toDay(@import("day02.zig")),
     toDay(@import("day03.zig")),

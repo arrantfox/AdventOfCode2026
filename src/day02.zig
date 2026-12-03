@@ -67,8 +67,6 @@ pub fn part2(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
             commands[next] -= 1;
             currentPos = next;
         }
-
-
     }
 
     return gpa.print("{any}", .{result});

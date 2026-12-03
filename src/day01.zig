@@ -26,7 +26,6 @@ pub fn part1(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
         try map.put(k, v);
     }
 
-
     var elements: std.ArrayList(Tuple) = try .initCapacity(gpa, map.count());
     defer elements.deinit(gpa);
 
@@ -56,7 +55,6 @@ pub fn part2(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
         const v = (map.get(k) orelse 0) + 1;
         try map.put(k, v);
     }
-
 
     var elements: std.ArrayList(Tuple) = try .initCapacity(gpa, map.count());
     defer elements.deinit(gpa);

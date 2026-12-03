@@ -21,7 +21,7 @@ fn parse(gpa: std.mem.Allocator, input: []const u8) !struct { std.AutoHashMapUnm
         y += 1;
     }
 
-    return .{trees, width};
+    return .{ trees, width };
 }
 
 pub fn part1(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
@@ -32,9 +32,7 @@ pub fn part1(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
     var it = trees.keyIterator();
     while (it.next()) |t| {
         for (1..(width - t.x)) |l| {
-            if (trees.contains(.{ .x = t.x + l, .y = t.y })
-            and trees.contains(.{ .x = t.x,     .y = t.y + l })
-            and trees.contains(.{ .x = t.x + l, .y = t.y + l })) {
+            if (trees.contains(.{ .x = t.x + l, .y = t.y }) and trees.contains(.{ .x = t.x, .y = t.y + l }) and trees.contains(.{ .x = t.x + l, .y = t.y + l })) {
                 squares += 1;
             }
         }
@@ -68,11 +66,9 @@ pub fn part2(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
                 continue;
             }
 
-            if (trees.contains(.{ .x = t1.x - dy, .y = t1.y + dx })
-            and trees.contains(.{ .x = t2.x - dy, .y = t2.y + dx })) {
+            if (trees.contains(.{ .x = t1.x - dy, .y = t1.y + dx }) and trees.contains(.{ .x = t2.x - dy, .y = t2.y + dx })) {
                 squares += 1;
             }
-
         }
     }
 
