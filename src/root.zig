@@ -2,6 +2,8 @@
 const std = @import("std");
 const Io = std.Io;
 
+pub const utils = @import("utils.zig");
+
 const day = struct {
     part1: *const fn (std.mem.Allocator, []const u8) anyerror![]const u8,
     part2: *const fn (std.mem.Allocator, []const u8) anyerror![]const u8,

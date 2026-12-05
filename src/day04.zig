@@ -1,5 +1,7 @@
 const std = @import("std");
 
+const utils = @import("utils.zig");
+
 const Color = enum {
     red,
     orange,
@@ -51,19 +53,15 @@ fn canPrint(instructionNum: usize, barcode: []Color) bool {
     return true;
 }
 
-fn trim(s: []const u8) []const u8 {
-    return std.mem.trim(u8, s, &[_]u8{ ' ', '\n', '\t' });
-}
-
 fn parse(arena: std.mem.Allocator, input: []const u8) ![][]Color {
-    const trimmedInput = trim(input);
+    const trimmedInput = utils.trimString(input);
 
     const linesNum = std.mem.countScalar(u8, trimmedInput, '\n') + 1;
     var lines = std.mem.splitScalar(u8, input, '\n');
 
     var result = try arena.alloc([]Color, linesNum);
     for (0..linesNum) |i| {
-        const line = trim(lines.next().?);
+        const line = utils.trimString(lines.next().?);
         result[i] = try arena.alloc(Color, line.len);
 
         for (line, 0..) |c, j| {
@@ -94,7 +92,7 @@ pub fn part1(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
 }
 
 pub fn part2(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
-    const trimmedInput = trim(input);
+    const trimmedInput = utils.trimString(input);
     var lines = std.mem.splitScalar(u8, trimmedInput, '\n');
     var slices = try gpa.alloc([]const u8, std.mem.countScalar(u8, trimmedInput, '\n') + 1);
     defer gpa.free(slices);
