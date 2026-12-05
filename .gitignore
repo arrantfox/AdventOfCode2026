@@ -5,3 +5,5 @@ zig-out
 .envrc
 
 inputs/day*
+
+profile.json.gz

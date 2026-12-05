@@ -12,6 +12,10 @@
     {
       devShells.${system}.default = pkgs.mkShellNoCC {
         packages = with pkgs; [
+          perf
+          samply
+          hyperfine
+
           zig
           zls
           zig-zlint
