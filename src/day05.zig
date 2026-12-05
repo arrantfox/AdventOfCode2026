@@ -91,18 +91,21 @@ fn generateNumbersWithMax(
     maxNumber: usize,
 ) !std.AutoHashMapUnmanaged(usize, void) {
     var numbers: std.AutoHashMapUnmanaged(usize, void) = .empty;
-    try numbers.put(gpa, 0, {});
 
     var newNumbers: std.ArrayList(usize) = .empty;
     defer newNumbers.deinit(gpa);
+    try newNumbers.append(gpa, 0);
+
+    var prevNumbers: std.ArrayList(usize) = .empty;
+    defer prevNumbers.deinit(gpa);
 
     while (true) {
+        std.mem.swap(std.ArrayList(usize), &newNumbers, &prevNumbers);
         newNumbers.clearRetainingCapacity();
 
         for (buttons) |b| {
-            var it = numbers.keyIterator();
-            while (it.next()) |n| {
-                const num = try pressButton(b, n.*);
+            for (prevNumbers.items) |n| {
+                const num = try pressButton(b, n);
                 if (num <= maxNumber and !numbers.contains(num)) {
                     try newNumbers.append(gpa, num);
                 }
