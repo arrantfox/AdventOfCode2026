@@ -14,6 +14,7 @@ pub const days = [_]day{
     toDay(@import("day02.zig")),
     toDay(@import("day03.zig")),
     toDay(@import("day04.zig")),
+    toDay(@import("day05.zig")),
 };
 
 fn toDay(comptime T: type) day {
