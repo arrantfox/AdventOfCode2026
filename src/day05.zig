@@ -37,23 +37,20 @@ fn parse(gpa: std.mem.Allocator, input: []const u8) ![]Button {
     return buttons;
 }
 
-// TODO: remove allocations
-fn pressButton(gpa: std.mem.Allocator, button: Button, number: usize) !usize {
+fn pressButton(button: Button, number: usize) !usize {
     return switch (button) {
         .append => |n| number * 10 + n,
         .multiply => |n| number * n,
         .divide => |n| @divFloor(number, n),
         .replace => |a| {
-            const s = try gpa.print("{d}", .{number});
-            defer gpa.free(s);
-
+            var buffer: [32]u8 = undefined;
+            const s = try std.fmt.bufPrint(&buffer, "{d}", .{number});
             std.mem.replaceScalar(u8, s, a.@"0", a.@"1");
             return std.fmt.parseInt(usize, s, 10);
         },
         .octal => {
-            const o = try gpa.print("{o}", .{number});
-            defer gpa.free(o);
-
+            var buffer: [32]u8 = undefined;
+            const o = try std.fmt.bufPrint(&buffer, "{o}", .{number});
             return try std.fmt.parseInt(usize, o, 10);
         },
         .backspace => @divFloor(number, 10),
@@ -77,7 +74,7 @@ fn generateNumbers(
         for (buttons) |b| {
             var it = numbers.keyIterator();
             while (it.next()) |n| {
-                try newNumbers.append(gpa, try pressButton(gpa, b, n.*));
+                try newNumbers.append(gpa, try pressButton(b, n.*));
             }
         }
 
@@ -105,7 +102,7 @@ fn generateNumbersWithMax(
         for (buttons) |b| {
             var it = numbers.keyIterator();
             while (it.next()) |n| {
-                const num = try pressButton(gpa, b, n.*);
+                const num = try pressButton(b, n.*);
                 if (num <= maxNumber and !numbers.contains(num)) {
                     try newNumbers.append(gpa, num);
                 }
