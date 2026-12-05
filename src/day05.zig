@@ -89,8 +89,12 @@ fn generateNumbersWithMax(
     gpa: std.mem.Allocator,
     buttons: []Button,
     maxNumber: usize,
-) !std.AutoHashMapUnmanaged(usize, void) {
-    var numbers: std.AutoHashMapUnmanaged(usize, void) = .empty;
+) !std.bit_set.Static(10000) {
+    if (maxNumber > 10000) {
+        return error.maxNumberTooBig;
+    }
+
+    var numbers: std.bit_set.Static(10000) = .empty;
 
     var newNumbers: std.ArrayList(usize) = .empty;
     defer newNumbers.deinit(gpa);
@@ -106,7 +110,7 @@ fn generateNumbersWithMax(
         for (buttons) |b| {
             for (prevNumbers.items) |n| {
                 const num = try pressButton(b, n);
-                if (num <= maxNumber and !numbers.contains(num)) {
+                if (num <= maxNumber and !numbers.isSet(num)) {
                     try newNumbers.append(gpa, num);
                 }
             }
@@ -117,7 +121,7 @@ fn generateNumbersWithMax(
         }
 
         for (newNumbers.items) |n| {
-            try numbers.put(gpa, n, {});
+            numbers.set(n);
         }
     }
     return numbers;
@@ -144,12 +148,11 @@ pub fn part2(gpa: std.mem.Allocator, input: []const u8) ![]const u8 {
     defer gpa.free(buttons);
 
     var possibleNumbers = try generateNumbersWithMax(gpa, buttons, 9999);
-    defer possibleNumbers.deinit(gpa);
 
     var result: usize = 0;
-    var it = possibleNumbers.keyIterator();
+    var it = possibleNumbers.iterator(.{});
     while (it.next()) |n| {
-        result += n.*;
+        result += n;
     }
 
     return gpa.print("{any}", .{result});
